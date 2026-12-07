@@ -24,3 +24,16 @@ const bonusCounter = createCounter();
 bonusCounter();
 bonusCounter();
 bonusCounter();
+
+// This Keyword
+
+const employe = {
+    name: "krishna",
+    salary: 3000,
+
+    displayInfo: function () {
+        console.log("Employee Name:", this.name);
+        console.log("Employee Salary:", this.salary);
+    }
+};
+employe.displayInfo();
