@@ -55,3 +55,20 @@ const oldEmployees = ["Krishna", "Rahul"];
 const newEmployees = [...oldEmployees, "Amit", "Priya"];
 
 console.log(newEmployees);
+
+
+
+const empl = {
+    name: "Krishna"
+};
+
+console.log(empl.address?.city); // Optional chaining operator
+
+const employe = {
+    name: "Krishna",
+    department: null
+};
+
+const department = employe.department ?? "Not Assigned";
+
+console.log(department);
