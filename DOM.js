@@ -10,11 +10,12 @@ departments.forEach(department => {
 });
 
 
-const button = document.querySelector(".delete-btn");
+const buttons = document.querySelectorAll(".delete-btn");
 
-const card = button.closest(".employee-card");
-
-console.log(card);
+buttons.forEach(button => {
+    const card = button.closest(".employee-card");
+    console.log(card);
+});
 
 const heading = document.createElement("h2");
 
@@ -25,3 +26,21 @@ console.log(heading);
 const message = document.querySelector("#message");
 
 message.textContent = "<h2>Employee Added</h2>";
+
+
+const input = document.querySelector("#employee-name");
+const button = document.querySelector("#show-button");
+const result = document.querySelector("#result");
+
+button.addEventListener("click", () => {
+    result.textContent = input.value;
+});
+
+
+const checkbox = document.querySelector("#active");
+
+console.log(checkbox.checked);
+
+const department = document.querySelector("#department");
+
+console.log(department.value);
