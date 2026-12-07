@@ -8,3 +8,19 @@ const calculateSalary = function () {
 };
 
 calculateSalary();
+
+// Closures
+function createCounter() {
+    let count = 0;
+
+    return function () {
+        count++;
+        console.log("Bonus count:", count);
+    };
+}
+
+const bonusCounter = createCounter();
+
+bonusCounter();
+bonusCounter();
+bonusCounter();
