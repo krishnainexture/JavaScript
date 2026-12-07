@@ -34,5 +34,5 @@ console.log(employees[1].salary);
 
 const names = employees.map(employee => employee.name);
 console.log(names);
-const salary = employees.map(employee => employee.salary);
+const salary = employees.map(employee => employee.salary * 2.8);
 console.log(salary);
