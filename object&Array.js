@@ -36,3 +36,22 @@ const names = employees.map(employee => employee.name);
 console.log(names);
 const salary = employees.map(employee => employee.salary * 2.8);
 console.log(salary);
+
+// Destructuring
+
+const emp = {
+    id:101,
+    name:"jay",
+    sal: 25000
+};
+
+const {name, sal} = emp
+
+console.log(name)
+console.log(sal)
+
+const oldEmployees = ["Krishna", "Rahul"];
+
+const newEmployees = [...oldEmployees, "Amit", "Priya"];
+
+console.log(newEmployees);
