@@ -72,3 +72,14 @@ const employe = {
 const department = employe.department ?? "Not Assigned";
 
 console.log(department);
+
+const employ = {
+    id: 101,
+    name: "Krishna",
+    department: "Development"
+};
+
+const jsonData = JSON.stringify(employ);
+
+console.log(jsonData);
+console.log(typeof jsonData);
