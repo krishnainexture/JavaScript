@@ -31,3 +31,8 @@ const employees = [
 
 console.log(employees[0]);
 console.log(employees[1].salary);
+
+const names = employees.map(employee => employee.name);
+console.log(names);
+const salary = employees.map(employee => employee.salary);
+console.log(salary);
