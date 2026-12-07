@@ -40,12 +40,12 @@ console.log(salary);
 // Destructuring
 
 const emp = {
-    id:101,
-    name:"jay",
+    id: 101,
+    name: "jay",
     sal: 25000
 };
 
-const {name, sal} = emp
+const { name, sal } = emp
 
 console.log(name)
 console.log(sal)
@@ -83,3 +83,47 @@ const jsonData = JSON.stringify(employ);
 
 console.log(jsonData);
 console.log(typeof jsonData);
+
+// 1. Filter
+const developers = employees.filter(employee =>
+    employee.department === "Development"
+);
+
+// 2. Sort
+const sortedEmployees = [...employees].sort((a, b) =>
+    b.salary - a.salary
+);
+
+// 3. Transform
+const employeeDetails = employees.map(employee => ({
+    name: employee.name,
+    salary: employee.salary
+}));
+
+console.log("Developers:", developers);
+console.log("Sorted:", sortedEmployees);
+console.log("Employee Details:", employeeDetails);
+
+
+// practicle
+
+const apiResponse = `{
+    "items": [
+        {"id": 101, "name": "Krishna", "salary": 30000},
+        {"id": 102, "name": "Rahul", "salary": 25000},
+        {"id": 103, "name": "Amit", "salary": 35000}
+    ],
+    "totalCount": 100,
+    "page": 1,
+    "pageSize": 3
+}`;
+
+const response = JSON.parse(apiResponse);
+
+console.log("Total Employees:", response.totalCount);
+console.log("Current Page:", response.page);
+console.log("Page Size:", response.pageSize);
+
+response.items.forEach(employee => {
+    console.log(employee.id, employee.name, employee.salary);
+});
