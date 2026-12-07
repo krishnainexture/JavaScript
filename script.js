@@ -113,4 +113,3 @@ function calculateSalary(basic, bonus) {
 
     return total;
 }
-const APP_VERSION = "1.0-M1";
