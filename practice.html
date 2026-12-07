@@ -4,10 +4,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Practice</title>
+
+    <style>
+        .hidden {
+            display: none;
+        }
+
+        .active {
+    color: green;
+    background-color: lightgreen;
+    padding: 8px;
+}
+
+.inactive {
+    color: red;
+    background-color: pink;
+    padding: 8px;
+}
+    </style>
 </head>
 <body>
     <h1>Practice</h1>
     <p>This is a practice page for JavaScript.</p>
+
+    <button id="toggle-button">Show Details</button>
+
+<div id="employee-details" class="hidden">
+    <h3>Krishna Gupta</h3>
+    <p>Department: Development</p>
+    <p>Employee ID: 101</p>
+</div>
+
+
+<h2>Employee Details</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+
+    <tbody id="employee-table"></tbody>
+</table>
+
+<template id="employee-template">
+    <tr>
+        <td class="employee-id"></td>
+        <td class="employee-name"></td>
+        <td class="employee-department"></td>
+    </tr>
+</template>
+ <br><br>
+
+<button
+    class="view-employee"
+    data-employee-id="101"
+    data-employee-name="Krishna"
+    data-department="Development">
+    View Employee
+</button>
+ <br><br>
+
+
+<h2>Employee Registration</h2> <br>
+
+<form id="employee-form">
+
+    <label for="name">Employee Name:</label>
+    <input type="text" id="name" required> <br><br>
+    
+
+    <label for="department">Department:</label>
+
+    <select id="department">
+        <option value="Development">Development</option>
+        <option value="Testing">Testing</option>
+        <option value="HR">HR</option>
+    </select>
+ <br><br>
+    <label>
+        <input type="checkbox" id="active">
+        Active Employee
+    </label>
+ <br><br>
+    <button type="submit">Register</button>
+ <br><br>
+</form>
+
+<div id="result"></div>
+
+<h2>Employee Profile</h2>
+
+<img
+    id="employee-image"
+    src="employee-old.jpg"
+    alt="Employee profile"
+    width="100">
+
+<p id="employee-status">Inactive</p>
+
+<button id="update-button">Activate Employee</button>
 
     <script src="practice.js"></script>
 </body>
