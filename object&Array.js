@@ -10,3 +10,24 @@ const employee = {
 
 console.log(employee.name);
 console.log(employee.salary);
+
+// Array of objects
+const employees = [
+    {
+        id: 101,
+        name: "Krishna",
+        age: 22,
+        department: "Development",
+        salary: 30000
+    },
+    {
+        id: 102,
+        name: "Priya",
+        age: 25,
+        department: "Marketing",
+        salary: 28000
+    }
+];
+
+console.log(employees[0]);
+console.log(employees[1].salary);
