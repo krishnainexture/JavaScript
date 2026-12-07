@@ -37,3 +37,15 @@ const employe = {
     }
 };
 employe.displayInfo();
+
+function processEmployee(name, callback) {
+    console.log("Processing employee:", name);
+
+    callback();
+}
+
+function sendNotification() {
+    console.log("Employee registered successfully!");
+}
+
+processEmployee("Krishna", sendNotification);
