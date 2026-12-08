@@ -80,3 +80,69 @@ employeeList.addEventListener("click", function (event) {
     }
 
 }); 
+
+// Component 1: Employee Registration
+
+const employee = {
+    id: 101,
+    name: "Krishna",
+    department: "Development"
+};
+
+const employeeEvent = new CustomEvent("employeeAdded", {
+    detail: employee
+});
+
+document.dispatchEvent(employeeEvent);
+
+document.addEventListener("employeeAdded", function (event) {
+
+    console.log("New Employee Added");
+
+    console.log(event.detail);
+
+    console.log(event.detail.name);
+
+});
+
+
+const saveButton = document.querySelector("#saveButton");
+const removeButton = document.querySelector("#removeButton");
+
+function saveEmployee() {
+    console.log("Employee saved");
+}
+
+saveButton.addEventListener("click", saveEmployee);
+
+removeButton.addEventListener("click", function () {
+    saveButton.removeEventListener("click", saveEmployee);
+
+    console.log("Click listener removed");
+});
+
+function createSearchComponent() {
+
+    const input = document.createElement("input");
+
+    input.placeholder = "Search employees";
+
+    function handleSearch(event) {
+        console.log("Searching:", event.target.value);
+    }
+
+    input.addEventListener("input", handleSearch);
+
+    document.querySelector("#searchContainer").append(input);
+
+    return function destroySearchComponent() {
+        input.removeEventListener("input", handleSearch);
+        input.remove();
+    };
+}
+
+const destroySearch = createSearchComponent();
+
+document.querySelector("#closeSearch").addEventListener("click", function () {
+    destroySearch();
+});
