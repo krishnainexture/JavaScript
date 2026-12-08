@@ -48,3 +48,35 @@ search.addEventListener("keydown", function (event) {
         console.log("Searching employee...");
     }
 });
+
+
+const parent = document.querySelector("#parent");
+const child = document.querySelector("#child");
+const button4 = document.querySelector("#button");
+
+parent.addEventListener("click", function () {
+    console.log("Parent clicked");
+});
+
+child.addEventListener("click", function () {
+    console.log("Child clicked");
+});
+
+button.addEventListener("click", function () {
+    console.log("Button clicked");
+});
+
+const employeeList = document.querySelector("#employeeList");
+
+employeeList.addEventListener("click", function (event) {
+
+    if (event.target.matches(".delete")) {
+
+        const employee = event.target.closest("li");
+
+        employee.remove();
+
+        console.log("Employee deleted");
+    }
+
+}); 
