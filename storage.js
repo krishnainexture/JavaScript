@@ -27,3 +27,11 @@ localStorage.setItem("employee", JSON.stringify(employee));
 const data = JSON.parse(localStorage.getItem("employee"));
 
 console.log(data.name); // Krishna
+
+
+// Session Storage
+sessionStorage.setItem("username", "Krishna");
+
+const name = sessionStorage.getItem("username");
+
+sessionStorage.removeItem("username");
