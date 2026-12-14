@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndexedDB Practical</title>
+</head>
+<body>
+
+    <h1>Employee Database - IndexedDB</h1>
+
+    <input type="number" id="employeeId" placeholder="Employee ID">
+    <input type="text" id="employeeName" placeholder="Employee Name">
+    <input type="text" id="department" placeholder="Department">
+
+    <br><br>
+
+    <button onclick="addEmployee()">Add Employee</button>
+    <button onclick="getEmployees()">Show Employees</button>
+    <button onclick="updateEmployee()">Update Employee</button>
+    <button onclick="deleteEmployee()">Delete Employee</button>
+
+    <h2>Employee Records</h2>
+    <ul id="employeeList"></ul>
+
+    <p id="message"></p>
+
+<script>
+
+let database;
+
+// 1. Open or create database
+const request = indexedDB.open("EmployeeDB", 1);
+
+// Create object store when database is first created
+request.onupgradeneeded = function(event) {
+
+    database = event.target.result;
+
+    database.createObjectStore("employees", {
+        keyPath: "id"
+    });
+
+};
+
+// Database opened successfully
+request.onsuccess = function(event) {
+
+    database = event.target.result;
+
+    document.getElementById("message").textContent =
+        "Database connected successfully!";
+
+    getEmployees();
+};
+
+// Database error
+request.onerror = function() {
+
+    document.getElementById("message").textContent =
+        "Database connection failed.";
+
+};
+
+
+// 2. Add Employee
+function addEmployee() {
+
+    const id = Number(document.getElementById("employeeId").value);
+    const name = document.getElementById("employeeName").value.trim();
+    const department = document.getElementById("department").value.trim();
+
+    if (!Number.isInteger(id) || id <= 0 || !name || !department) {
+        alert("Enter a valid ID, name and department.");
+        return;
+    }
+
+    const transaction = database.transaction("employees", "readwrite");
+    const store = transaction.objectStore("employees");
+
+    const employee = {
+        id: id,
+        name: name,
+        department: department
+    };
+
+    const request = store.add(employee);
+
+    request.onsuccess = function() {
+        document.getElementById("message").textContent =
+            "Employee added successfully!";
+    };
+
+    request.onerror = function() {
+        document.getElementById("message").textContent =
+            "Could not add employee. ID may already exist.";
+    };
+
+    transaction.oncomplete = getEmployees;
+
+}
+
+
+// 3. Read Employees
+function getEmployees() {
+
+    const transaction = database.transaction("employees", "readonly");
+    const store = transaction.objectStore("employees");
+
+    const request = store.getAll();
+
+    request.onsuccess = function() {
+
+        const employees = request.result;
+        const list = document.getElementById("employeeList");
+
+        list.replaceChildren();
+
+        employees.forEach(function(employee) {
+
+            const li = document.createElement("li");
+
+            li.textContent =
+                employee.id + " - " +
+                employee.name + " - " +
+                employee.department;
+
+            list.appendChild(li);
+
+        });
+
+    };
+
+}
+
+
+// 4. Update Employee
+function updateEmployee() {
+
+    const id = Number(document.getElementById("employeeId").value);
+    const name = document.getElementById("employeeName").value.trim();
+    const department = document.getElementById("department").value.trim();
+
+    if (!Number.isInteger(id) || id <= 0 || !name || !department) {
+        alert("Enter a valid ID, name and department.");
+        return;
+    }
+
+    const transaction = database.transaction("employees", "readwrite");
+    const store = transaction.objectStore("employees");
+
+    const request = store.put({
+        id: id,
+        name: name,
+        department: department
+    });
+
+    request.onsuccess = function() {
+        document.getElementById("message").textContent =
+            "Employee saved or updated successfully!";
+    };
+
+    transaction.oncomplete = getEmployees;
+
+}
+
+
+// 5. Delete Employee
+function deleteEmployee() {
+
+    const id = Number(document.getElementById("employeeId").value);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        alert("Enter a valid employee ID.");
+        return;
+    }
+
+    const transaction = database.transaction("employees", "readwrite");
+    const store = transaction.objectStore("employees");
+
+    store.delete(id);
+
+    transaction.oncomplete = function() {
+
+        document.getElementById("message").textContent =
+            "Delete operation completed.";
+
+        getEmployees();
+
+    };
+
+}
+
+</script>
+
+</body>
+</html>
