@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Practical</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid gray;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Cookie Practical</h1>
+
+        <label for="employeeName">Employee Name:</label>
+
+        <input
+            type="text"
+            id="employeeName"
+            placeholder="Enter employee name"
+        >
+
+        <br>
+
+        <button id="saveBtn">Create Cookie</button>
+
+        <button id="readBtn">Read Cookie</button>
+
+        <button id="updateBtn">Update Cookie</button>
+
+        <button id="deleteBtn">Delete Cookie</button>
+
+        <p id="result"></p>
+
+    </div>
+
+
+    <script>
+
+        // Create Cookie
+        document.getElementById("saveBtn").addEventListener("click", function () {
+
+            const name = document.getElementById("employeeName").value;
+
+            if (!name.trim()) {
+                document.getElementById("result").textContent =
+                    "Please enter employee name.";
+                return;
+            }
+
+            document.cookie =
+                "employeeName=" + encodeURIComponent(name) +
+                "; max-age=3600; path=/; SameSite=Lax";
+
+            document.getElementById("result").textContent =
+                "Cookie created successfully!";
+
+        });
+
+
+        // Read Cookie
+        document.getElementById("readBtn").addEventListener("click", function () {
+
+            const cookies = document.cookie.split("; ");
+
+            let employeeName = null;
+
+            for (let cookie of cookies) {
+
+                const [key, ...valueParts] = cookie.split("=");
+
+                if (key === "employeeName") {
+                    employeeName = decodeURIComponent(valueParts.join("="));
+                    break;
+                }
+            }
+
+            document.getElementById("result").textContent =
+                employeeName
+                    ? "Employee Name: " + employeeName
+                    : "Cookie not found.";
+
+        });
+
+
+        // Update Cookie
+        document.getElementById("updateBtn").addEventListener("click", function () {
+
+            document.cookie =
+                "employeeName=Rahul; max-age=3600; path=/; SameSite=Lax";
+
+            document.getElementById("result").textContent =
+                "Cookie updated to Rahul.";
+
+        });
+
+
+        // Delete Cookie
+        document.getElementById("deleteBtn").addEventListener("click", function () {
+
+            document.cookie =
+                "employeeName=; max-age=0; path=/; SameSite=Lax";
+
+            document.getElementById("result").textContent =
+                "Cookie deleted successfully.";
+
+        });
+
+    </script>
+
+</body>
+</html>
