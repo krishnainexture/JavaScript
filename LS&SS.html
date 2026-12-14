@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Storage Practicals</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: white;
+            color: black;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .card {
+            border: 1px solid gray;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px 0;
+            width: 90%;
+        }
+
+        .dark {
+            background: #222;
+            color: white;
+        }
+
+        .dark .card {
+            border-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Browser Storage Practicals</h1>
+
+    <!-- Practical 1: Local Storage -->
+    <div class="card">
+
+        <h2>Practical 1: Local Storage</h2>
+
+        <p>Employee: Krishna</p>
+
+        <p>Selected Theme: <span id="themeValue"></span></p>
+
+        <button id="themeBtn">Change Theme</button>
+        <button id="saveBtn">Save Employee Details</button>
+        <button id="readBtn">Read Employee Details</button>
+        <button id="removeBtn">Remove Theme</button>
+        <button id="clearBtn">Clear Local Storage</button>
+
+        <p id="localResult"></p>
+
+    </div>
+
+
+    <!-- Practical 2: Session Storage -->
+    <div class="card">
+
+        <h2>Practical 2: Session Storage</h2>
+
+        <label for="employeeName">Employee Name:</label>
+        <input type="text" id="employeeName"
+               placeholder="Enter employee name">
+
+        <label for="currentStep">Registration Step:</label>
+        <input type="number" id="currentStep"
+               min="1" max="5" placeholder="Enter step (1-5)">
+
+        <br>
+
+        <button id="sessionSaveBtn">Save Progress</button>
+        <button id="sessionReadBtn">Read Progress</button>
+        <button id="sessionRemoveBtn">Remove Progress</button>
+
+        <p id="sessionResult"></p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ===================================
+// PRACTICAL 1: LOCAL STORAGE
+// ===================================
+
+// Get saved theme or use light by default
+let theme = localStorage.getItem("theme") || "light";
+
+// Apply saved theme when page opens
+document.body.className = theme;
+
+document.getElementById("themeValue").textContent = theme;
+
+
+// Change and save theme
+document.getElementById("themeBtn").addEventListener("click", function () {
+
+    theme = theme === "light" ? "dark" : "light";
+
+    document.body.className = theme;
+
+    localStorage.setItem("theme", theme);
+
+    document.getElementById("themeValue").textContent = theme;
+
+});
+
+
+// Save employee details
+document.getElementById("saveBtn").addEventListener("click", function () {
+
+    const employee = {
+        name: "Krishna",
+        department: "Development"
+    };
+
+    localStorage.setItem("employee", JSON.stringify(employee));
+
+    document.getElementById("localResult").textContent =
+        "Employee details saved successfully!";
+
+});
+
+
+// Retrieve employee details
+document.getElementById("readBtn").addEventListener("click", function () {
+
+    const storedEmployee = localStorage.getItem("employee");
+
+    if (storedEmployee) {
+
+        const employee = JSON.parse(storedEmployee);
+
+        document.getElementById("localResult").textContent =
+            "Name: " + employee.name +
+            " | Department: " + employee.department;
+
+    } else {
+
+        document.getElementById("localResult").textContent =
+            "No employee details found.";
+
+    }
+
+});
+
+
+// Remove only theme
+document.getElementById("removeBtn").addEventListener("click", function () {
+
+    localStorage.removeItem("theme");
+
+    document.getElementById("localResult").textContent =
+        "Theme preference removed.";
+
+});
+
+
+// Clear all Local Storage for this website
+document.getElementById("clearBtn").addEventListener("click", function () {
+
+    localStorage.clear();
+
+    theme = "light";
+    document.body.className = "light";
+
+    document.getElementById("themeValue").textContent = "light";
+
+    document.getElementById("localResult").textContent =
+        "All Local Storage data cleared.";
+
+});
+
+
+// ===================================
+// PRACTICAL 2: SESSION STORAGE
+// ===================================
+
+// Save registration progress
+document.getElementById("sessionSaveBtn").addEventListener("click", function () {
+
+    const name = document.getElementById("employeeName").value;
+    const step = document.getElementById("currentStep").value;
+
+    if (!name || !step || Number(step) < 1 || Number(step) > 5) {
+
+        document.getElementById("sessionResult").textContent =
+            "Enter a name and a registration step from 1 to 5.";
+
+        return;
+    }
+
+    sessionStorage.setItem("employeeName", name);
+    sessionStorage.setItem("currentStep", step);
+
+    document.getElementById("sessionResult").textContent =
+        "Registration progress saved!";
+
+});
+
+
+// Retrieve registration progress
+document.getElementById("sessionReadBtn").addEventListener("click", function () {
+
+    const name = sessionStorage.getItem("employeeName");
+    const step = sessionStorage.getItem("currentStep");
+
+    if (name && step) {
+
+        document.getElementById("employeeName").value = name;
+        document.getElementById("currentStep").value = step;
+
+        document.getElementById("sessionResult").textContent =
+            "Employee: " + name + " | Current Step: " + step;
+
+    } else {
+
+        document.getElementById("sessionResult").textContent =
+            "No session progress found.";
+
+    }
+
+});
+
+
+// Remove session progress
+document.getElementById("sessionRemoveBtn").addEventListener("click", function () {
+
+    sessionStorage.removeItem("employeeName");
+    sessionStorage.removeItem("currentStep");
+
+    document.getElementById("sessionResult").textContent =
+        "Session progress removed.";
+
+});
+
+</script>
+
+</body>
+</html>
